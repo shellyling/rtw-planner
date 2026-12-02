@@ -50,8 +50,9 @@ a{color:var(--gold)}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:40px;padding:36px 0 56px;min-height:min(78vh,680px)}
 .kicker{display:inline-block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:18px}
-h1{margin:0;font-family:var(--f-display);font-weight:700;line-height:1.02;font-size:clamp(46px,7.4vw,92px);letter-spacing:.01em;
+h1{margin:0;font-family:var(--f-display);font-weight:700;line-height:1.02;font-size:clamp(46px,7vw,88px);letter-spacing:.01em;text-transform:uppercase;
   background:linear-gradient(100deg,var(--ink) 0%,var(--gold) 45%,var(--gold-hi) 55%,var(--bronze) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1-zh{margin:12px 0 0;font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:.18em;color:var(--gold)}
 .lede{color:var(--muted);font-size:17px;max-width:34em;margin:18px 0 28px}
 .lede b{color:var(--ink);font-weight:500}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -166,7 +167,8 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:12.5px;border-top:1px so
   <div class="hero">
     <div>
       <span class="kicker">亞洲萬里通 · 寰宇一家多航空公司獎勵機票</span>
-      <h1>用里數<br>繞地球一圈</h1>
+      <h1 lang="en">Round the World<br>Is Not a Dream</h1>
+      <p class="h1-zh">環球旅行不是夢</p>
       <p class="lede">第一次排環球票也不怕。打出想去的國家，小幫手幫你<b>排出最順的路線</b>、<b>算好要幾萬里</b>，再用白話告訴你哪裡不符合規則、該怎麼改。</p>
       <div class="cta">
         <a class="btn btn-gold" href="app.html">開始規劃行程 →</a>
