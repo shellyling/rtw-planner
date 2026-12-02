@@ -14,9 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<!-- Headline: Outfit (English) + LXGW WenKai TC (只載入副標那 7 個字) -->
+<!-- Headline font: Outfit -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@700&text=%E7%92%B0%E7%90%83%E6%97%85%E8%A1%8C%E4%B8%8D%E6%98%AF%E5%A4%A2&display=swap">
 <style>
 /* Same palette and type as the tool (app.html): racing green / near-black, metallic gold, burgundy, rust. */
 :root{
@@ -26,7 +25,6 @@
   --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --f-head:"Outfit","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --f-hand-zh:"LXGW WenKai TC","Kaiti TC","DFKai-SB","BiauKai",serif;
   --r:12px; color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -57,7 +55,6 @@ a{color:var(--gold)}
 .kicker{display:inline-block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin-bottom:18px}
 h1{margin:0;font-family:var(--f-head);font-weight:600;line-height:1.1;font-size:clamp(38px,4.4vw,60px);letter-spacing:-.005em;max-width:14em;text-wrap:balance;padding-bottom:.06em;
   background:linear-gradient(100deg,var(--ink) 0%,var(--gold) 45%,var(--gold-hi) 55%,var(--bronze) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.h1-zh{margin:14px 0 0;font-family:var(--f-hand-zh);font-size:clamp(24px,2.8vw,32px);font-weight:700;letter-spacing:.14em;color:var(--gold)}
 .lede{color:var(--muted);font-size:17px;max-width:34em;margin:18px 0 28px}
 .lede b{color:var(--ink);font-weight:500}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -174,7 +171,6 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:12.5px;border-top:1px so
     <div>
       <span class="kicker">亞洲萬里通 · 寰宇一家多航空公司獎勵機票</span>
       <h1 lang="en">A journey of a thousand miles begins with a single step.</h1>
-      <p class="h1-zh">環球旅行不是夢</p>
       <p class="lede">第一次排環球票也不怕。打出想去的國家，小幫手幫你<b>排出最順的路線</b>、<b>算好要幾萬里</b>，再用白話告訴你哪裡不符合規則、該怎麼改。</p>
       <div class="cta">
         <a class="btn btn-gold" href="app.html">開始規劃行程 →</a>
