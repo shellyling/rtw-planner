@@ -9,15 +9,26 @@
 //   summary  活動內容（自己的話整理，不要整段複製官網文字）
 //   how      怎麼參加
 //   link     官網活動頁
-window.PROMOS_UPDATED = "2026-10-21";
+window.PROMOS_UPDATED = "2026-12-02";
 window.PROMOS = [
-  { id: "2026-tw-autumn-conversion",
-    type: "轉點加碼", title: "國泰 80 週年：台灣信用卡點數換里限時加碼",
-    markets: ["TW"], start: "2026-10-01", end: "2026-10-31",
-    cards: ["dbs-aov", "hsbc-traveller", "hsbc-traveller-signature", "hsbc-liveplus", "tsb-richart", "esun-unicard", "kgi-dual"],
-    summary: "10 月內把指定 13 家台灣發卡機構（星展、滙豐、上海商銀、中信、北富邦、華南、台新、美國運通、渣打、玉山、凱基、樂天、第一）的信用卡點數換成亞洲萬里通，每換 10,000 里加贈 800 里，沒有上限。限 10/1 前會員資料已登記台灣地址的會員，名額前 100,000 名。國泰世華的卡（含小樹點）和兩張聯名卡的基本里數不算。加贈里數 12/31 前入帳。",
-    how: "10/31 前先到官方表單登記會員號碼（登錯不能改），再於 10/1–10/31 期間完成轉點，里數須在 11/30 前入帳。",
-    link: "https://www.cathaypacific.com/cx/zh_TW/offers/current/autumn_conversion202610tw.html" },
+  { id: "2026-yearend-bonus-10pct",
+    type: "累積加碼", title: "里賞佳節：旅遊、購物夥伴額外 10% 里數",
+    markets: [], start: "2026-11-09", end: "2027-01-04", cards: [],
+    summary: "活動期間在指定旅遊、酒店、購物合作夥伴累積的里數，另外多給 10%，每人加碼上限 3,000 里（約基本里數 30,000 里封頂），2027-03-31 前入帳。台灣版活動頁列了 OPENPOINT、新光三越 skm points、三井 LaLaport／Outlet、雀客旅館等台灣夥伴；另有個別夥伴自己的加碼，例如香格里拉、凱悅點數轉換多 30%、希爾頓 2 倍（各有截止日）。信用卡點數轉換不在夥伴名單內。條款沒寫明限哪些地區的會員。",
+    how: "先到活動頁按登記（要在活動期間內），再到名單上的夥伴消費或轉點；各夥伴另有條款與截止日。",
+    link: "https://www.cathaypacific.com/cx/zh_TW/offers/current/2026_yearendbonusmiles.html" },
+  { id: "2026-rewarding-journeys-row",
+    type: "挑戰任務", title: "賞里啟程：7 項任務最高 6,000 里＋US$500 機票禮券",
+    markets: ["TW"], start: "2026-11-16", end: "2027-01-16", cards: [],
+    summary: "給香港、菲律賓以外地區的會員（以 11/15 帳戶居住地為準）。7 項任務各送一次里數，合計 6,000 里：任一累積或兌換 100、App 簽到並開推播 50、從銀行等支付夥伴轉入累計 8,000 里 800、旅遊夥伴賺 1,000 里 1,500、訂國泰航班 1,200、購物夥伴賺 500 里 550、兌換累計 15,000 里以上 1,800。完成 2 項起送機票禮券，2／3／4／5／6／7 項分別是 US$10／20／50／100／300／500（只拿最高一級），可用於香港以外出發、2027-06-30 前的國泰航班。",
+    how: "先在活動頁按「立即登記」，再於 2027-01-16 前完成任務；任務所需里數要在 2027-02-16 前入帳，獎勵 2027-03-16 前發放。",
+    link: "https://www.cathaypacific.com/cx/zh_TW/membership/campaigns/row-rewarding-journeys.html" },
+  { id: "2026-partner-award-price-change",
+    type: "其他", title: "2027/1/5 起夥伴航空獎勵機票漲價、取消同行貴賓獎勵",
+    markets: [], start: "", end: "2027-01-04", cards: [],
+    summary: "2027-01-05 起開票的夥伴航空獎勵機票所需里數調高（依航線、艙等不同），同行貴賓獎勵也停止。國泰自營航班標準獎勵、升艙獎勵、寰宇一家多航司獎勵不變。已有兌換計畫的話，1/4 前開票仍用舊里數。",
+    how: "要換夥伴航空機票就在 2027-01-04 23:59（香港時間）前完成開票；之前開的票只改日期可沿用舊里數。",
+    link: "https://www.cathaypacific.com/cx/zh_TW/latest-news/other-news/upcoming-changes-to-airline-partner-awards-redemptions.html" },
   { id: "2026-cub-am-fare-discount",
     type: "機票優惠", title: "國泰世華亞萬聯名卡：官網購票折扣",
     markets: ["TW"], start: "2026-06-30", end: "2026-12-31",
@@ -31,13 +42,6 @@ window.PROMOS = [
     summary: "指定美妝、保養、健康合作夥伴有里數加碼與優惠。台灣可用的包括：Triplus 消費享雙倍里數；寶雅點數 19,800 點可以換 100 里。",
     how: "在合作夥伴消費時出示國泰會員卡。",
     link: "https://www.cathaypacific.com/cx/en_HK/offers/current/Happy_Glow_Up_Season.html" },
-  { id: "2026-seoul-sign-once",
-    type: "合作夥伴", title: "聯名卡一簽雙賺：探索首爾",
-    markets: ["TW"], start: "", end: "2026-10-31",
-    cards: ["cub-am-world", "cub-am-titanium", "cub-am-platinum", "cub-am-enjoy", "tsb-cx-world", "tsb-cx-titanium"],
-    summary: "在首爾新世界免稅店、OLIVE YOUNG、TADA 叫車用國泰世華亞萬聯名卡或台新國泰航空聯名卡付款有專屬優惠：免稅店有購物禮遇與 KRW1,000 = 1 里；OLIVE YOUNG 單筆滿 KRW100,000 享 95 折（折扣上限 KRW10,000）；TADA 用優惠碼折 KRW5,000（數量有限）。",
-    how: "出示會員卡累積基本里數，再用聯名卡付款多賺一層；各商店另有條款。",
-    link: "https://pay.cathaypacific.com/zh_TW/offers/POET.html" },
   { id: "2026-sign-once-standing",
     type: "合作夥伴", title: "聯名卡一簽雙賺：LaLaport、三井 Outlet",
     markets: ["TW"], start: "", end: "", cards: ["cub-am-world", "cub-am-titanium", "cub-am-platinum", "cub-am-enjoy", "tsb-cx-world", "tsb-cx-titanium"],
@@ -55,11 +59,5 @@ window.PROMOS = [
     markets: ["TW"], start: "", end: "", cards: ["tsb-cx-world", "tsb-cx-titanium"],
     summary: "生日月在國泰官網用台新國泰航空聯名卡購買指定航線個人來回機票，最高可享 5 折；指定航點另有台北、高雄出發 88 折起。官網頁面仍有部分 2025 年的內容，實際以最新條款為準。",
     how: "生日當月在國泰台灣官網訂票，用台新國泰航空聯名卡付款。",
-    link: "https://www.cathaypacific.com/cx/zh_TW/offers/flight/taihsin-bank-cobrand-card-exclusive-offer.html" },
-  { id: "2026-rewarding-journeys-80",
-    type: "挑戰任務", title: "國泰 80 週年 Rewarding Journeys 12 項任務",
-    markets: ["HK"], start: "", end: "2026-10-31", cards: [],
-    summary: "完成訂機票、用合作夥伴、轉點、綁卡消費等任務，每達成一個里程碑送里數，累計最多 15,730 里；12 項全部完成的前 80 名送香港出發經濟艙來回機票。主要給香港會員。",
-    how: "在 Asia Miles by Cathay App 登記並在 App 追蹤進度，不接受事後補登。",
-    link: "https://www.cathaypacific.com/cx/en_HK/membership/asia-miles/earn.html" }
+    link: "https://www.cathaypacific.com/cx/zh_TW/offers/flight/taihsin-bank-cobrand-card-exclusive-offer.html" }
 ];
