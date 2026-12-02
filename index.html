@@ -443,6 +443,69 @@ body:not([data-tab="plan"]) .mini,body:not([data-tab="plan"]) header.top .chips{
 .pr-mine{color:var(--teal)}
 .pr-empty{color:var(--muted);font-size:13.5px;padding:10px 0}
 .pr-ended{margin-top:12px}
+/* promo goals (活動攻略) page */
+.gl-pick{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:end}
+.gl-pick label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);letter-spacing:.04em;min-width:0}
+.gl-pick select{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 10px;font-size:15px;min-width:0;width:100%;color-scheme:dark}
+.gl-pick .btn{padding:8px 16px;font-size:14px}
+@media (max-width:640px){.gl-pick{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.gl-pick label{grid-column:1/-1}}
+.gl-next{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.gl-next li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:13.5px}
+.gl-next li.late{border-color:color-mix(in srgb,var(--rose) 70%,var(--line));background:var(--bad-bg)}
+.gl-next .when{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.gl-next li.late .when{color:var(--bad);font-weight:500}
+.gl-next .of{display:block;font-size:12px;color:var(--muted)}
+.gl-next .btn{font-size:12px;padding:2px 10px}
+.gl-plans{display:flex;flex-direction:column;gap:14px}
+.gl-plan{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.gl-plan.done{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+.gl-plan.over{opacity:.75}
+.gl-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.gl-head h3{margin:0;font-size:15.5px;flex:1 1 220px;min-width:0}
+.gl-head input.gl-title{flex:1 1 220px;min-width:0;font-size:15.5px;font-weight:700}
+.gl-head .btn{font-size:12.5px;padding:3px 12px}
+.gl-prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.gl-bar{flex:1;height:6px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.gl-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--violet));border-radius:inherit}
+.gl-plan.done .gl-bar i{background:var(--ok)}
+.gl-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.gl-step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"ck txt act" ". meta meta";gap:4px 8px;align-items:center;padding:6px 8px;border-radius:8px;border:1px solid transparent}
+.gl-step:hover,.gl-step:focus-within{border-color:var(--line);background:var(--bg)}
+.gl-step .ck{grid-area:ck;width:18px;height:18px;accent-color:var(--teal);cursor:pointer;margin:0}
+.gl-step .txt{grid-area:txt}
+.gl-step .act{grid-area:act;display:flex;gap:2px}
+.gl-step .meta{grid-area:meta;min-width:0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12px;color:var(--muted)}
+.gl-step.is-done .txt{text-decoration:line-through;color:var(--muted)}
+.gl-in{border:1px solid transparent;background:transparent;border-radius:6px;padding:4px 6px;font-size:14px;color:var(--ink);width:100%;min-width:0;font-family:inherit}
+.gl-in:hover{border-color:var(--line)}
+textarea.gl-in.txt{resize:none;overflow:hidden;line-height:1.5;display:block;field-sizing:content}
+.gl-in:focus{border-color:var(--teal);background:var(--bg);outline:none}
+.gl-step .meta label{display:inline-flex;gap:5px;align-items:center}
+.gl-step input[type=date]{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 6px;font-size:12.5px;color:var(--ink);color-scheme:dark}
+.gl-by{padding:1px 8px;border-radius:999px;background:var(--todo-bg);color:var(--todo)}
+.gl-by.late{background:var(--bad-bg);color:var(--bad);font-weight:700}
+.gl-by.ok{background:var(--ok-bg);color:var(--ok)}
+.gl-note{flex-basis:100%}
+.gl-note textarea,.gl-pnote textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;font-size:13px;color:var(--ink);width:100%;min-height:52px;resize:vertical;font-family:inherit}
+.ico{border:1px solid transparent;background:transparent;border-radius:6px;width:28px;height:28px;cursor:pointer;color:var(--muted);font-size:14px;line-height:1;padding:0}
+.ico:hover,.ico:focus-visible{border-color:var(--line);color:var(--ink)}
+.ico.x:hover{color:var(--bad)}
+.ico:disabled{opacity:.3;cursor:default}
+.gl-add{display:grid;grid-template-columns:minmax(0,1fr) 150px auto;gap:8px;align-items:center}
+.gl-add input{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;font-size:14px;color:var(--ink);min-width:0;width:100%;color-scheme:dark}
+.gl-add .btn{font-size:13px}
+@media (max-width:640px){.gl-add{grid-template-columns:minmax(0,1fr) auto}.gl-add input[type=date]{grid-column:1;grid-row:2}}
+.gl-pnote summary,.gl-src summary{cursor:pointer;font-size:12.5px;color:var(--muted)}
+.gl-src p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--muted)}
+.gl-empty{color:var(--muted);font-size:13.5px;margin:0}
+.gl-done-tag{padding:1px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:12px;font-weight:700}
+.pr-foot .btn.gl-go{margin-left:0}
+@media (max-width:640px){
+ .gl-step{grid-template-columns:22px minmax(0,1fr);grid-template-areas:"ck txt" ". meta" ". act";padding:6px 4px}
+ .gl-step .act{justify-self:end;margin-top:-2px}
+ .gl-next li{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"when btn" "txt btn"}
+ .gl-next .when{grid-area:when}.gl-next li>span:nth-child(2){grid-area:txt}.gl-next .btn{grid-area:btn}
+}
 .pr-ended summary{cursor:pointer;font-size:13.5px;color:var(--muted);margin-bottom:8px}
 </style>
 </head>
@@ -467,6 +530,7 @@ body:not([data-tab="plan"]) .mini,body:not([data-tab="plan"]) header.top .chips{
     <button role="tab" id="t-miles" data-tab="miles" aria-controls="tab-miles" aria-selected="false" tabindex="-1" type="button">我的亞萬點數</button>
     <button role="tab" id="t-cards" data-tab="cards" aria-controls="tab-cards" aria-selected="false" tabindex="-1" type="button">我的信用卡</button>
     <button role="tab" id="t-promos" data-tab="promos" aria-controls="tab-promos" aria-selected="false" tabindex="-1" type="button">最新活動<span class="tab-badge" id="prBadge" hidden></span></button>
+    <button role="tab" id="t-goals" data-tab="goals" aria-controls="tab-goals" aria-selected="false" tabindex="-1" type="button">活動攻略<span class="tab-badge" id="glBadge" hidden></span></button>
   </nav>
   <div class="pr-strip" id="prStrip" role="status" hidden><span id="prStripText"></span><button class="btn" id="prStripGo" type="button">去看看</button></div>
 
@@ -693,6 +757,30 @@ body:not([data-tab="plan"]) .mini,body:not([data-tab="plan"]) header.top .chips{
       <details class="pr-ended" id="prEnded" hidden><summary>已結束的活動（<span id="prEndedN">0</span>）</summary><ul class="pr-list" id="prEndedList"></ul></details>
       <p class="ms-hint">活動每週整理一次（排程會在有新活動時通知你）。內容是重點摘要，參加前請點「看官網說明」確認完整條款，有些活動需要事先登記。</p>
     </section>
+  </div>
+
+  <div id="tab-goals" role="tabpanel" aria-labelledby="t-goals" class="tabpanel" hidden>
+   <div class="ms-main">
+    <section class="panel" aria-labelledby="h-gl-pick">
+      <div class="panel-head"><h2 id="h-gl-pick">選一個想達成的活動</h2></div>
+      <p class="ms-lead">挑一個活動，這裡會列出參加要做的步驟和期限。每一步都可以改文字、排預計哪天做、加備註、調順序，完成就打勾。</p>
+      <div class="gl-pick">
+        <label>進行中的活動<select id="glSel"></select></label>
+        <button class="btn primary" id="glAdd" type="button">加入攻略</button>
+        <button class="btn" id="glCustom" type="button">自訂一個目標</button>
+      </div>
+      <p class="ms-msg" id="glMsg" role="status"></p>
+    </section>
+    <section class="panel" aria-labelledby="h-gl-next">
+      <div class="panel-head"><h2 id="h-gl-next">接下來要做</h2><span class="zone" id="glNextMeta"></span></div>
+      <ul class="gl-next" id="glNext"></ul>
+    </section>
+    <section class="panel" aria-labelledby="h-gl-plans">
+      <div class="panel-head"><h2 id="h-gl-plans">我的攻略</h2><span class="zone" id="glMeta"></span></div>
+      <div class="gl-plans" id="glPlans"></div>
+      <p class="ms-hint">攻略只存在這台裝置的瀏覽器裡。步驟是依官網說明整理的重點，參加前請點「看官網說明」確認完整條款。</p>
+    </section>
+   </div>
   </div>
 
   <div class="pan-warn" id="panWarn" role="alert" hidden></div>
@@ -1533,6 +1621,7 @@ function showTab(name,fromUser){
  if(name==="miles")MS.enter();
  if(name==="cards")CD.enter();
  if(name==="promos")PR.enter();else PR.badge();
+ if(name==="goals")GL.enter();else GL.badge();
 }
 TABS.forEach((t,i)=>{
  t.addEventListener("click",()=>showTab(t.dataset.tab,true));
@@ -1898,6 +1987,191 @@ const CD=(function(){
  return {enter};
 })();
 
+// ---------- promo goals: pick a promotion, plan and tick off its steps (stored on this device only) ----------
+const GL=(function(){
+ const KEY="rtw-goals-v1";
+ const $=id=>document.getElementById(id);
+ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const pad=n=>String(n).padStart(2,"0");
+ const todayIso=()=>{const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+ const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
+ const days=(a,b)=>{const p=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};return Math.round((p(b)-p(a))/86400000)};
+ const md=s=>{const [,m,d]=s.split("-").map(Number);return `${m}/${d}`};
+ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ const PROMOS=(window.PROMOS||[]).filter(p=>p&&p.id&&p.title);
+ const promoById=id=>PROMOS.find(p=>p.id===id);
+ const forTW=p=>!p.markets||!p.markets.length||p.markets.includes("TW");
+ let st={plans:[]},open=new Set(),closed=new Set();
+ try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.plans))st=s}catch(e){}
+ const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+ const clip=(s,n)=>String(s||"").slice(0,n);
+
+ // steps from the promo's own list, or generated from its "how" text when it has none
+ function stepsFor(p){
+  const end=isDate(p.end)?p.end:"";
+  let raw=Array.isArray(p.steps)&&p.steps.length?p.steps.map(x=>({t:x.t,by:x.by||""})):null;
+  if(!raw){
+   raw=[];
+   const how=String(p.how||"");
+   if(/登記/.test(how))raw.push({t:"到活動頁完成登記",by:end});
+   how.split(/[；。]/).map(x=>x.trim()).filter(Boolean).forEach(x=>{if(!(/登記/.test(x)&&raw.length&&x.length<14))raw.push({t:x,by:end})});
+   if(!raw.length)raw.push({t:"看官網條款，確認自己可以參加",by:""});
+   if(end)raw.push({t:`在 ${md(end)} 活動結束前完成`,by:end});
+  }
+  return raw.map(x=>({id:uid(),t:clip(x.t,200),by:isDate(x.by)?x.by:"",date:"",note:"",done:false}));
+ }
+ function addFromPromo(id){
+  const p=promoById(id);if(!p)return null;
+  const had=st.plans.find(x=>x.promoId===id);if(had){open.add(had.id);closed.delete(had.id);return had}
+  const plan={id:uid(),promoId:p.id,title:p.title,link:p.link||"",end:isDate(p.end)?p.end:"",type:p.type||"",created:todayIso(),note:"",steps:stepsFor(p)};
+  st.plans.unshift(plan);open.add(plan.id);persist();return plan;
+ }
+ const has=id=>st.plans.some(x=>x.promoId===id);
+ // when to show a step: planned date first, otherwise its deadline
+ const whenOf=s=>s.date||s.by||"";
+ function nextList(){
+  const out=[];
+  st.plans.forEach(pl=>pl.steps.forEach(s=>{if(!s.done)out.push({pl,s,w:whenOf(s)})}));
+  return out.sort((a,b)=>(a.w||"9999").localeCompare(b.w||"9999"));
+ }
+ function badge(){
+  const t=todayIso(),n=nextList().filter(x=>x.w&&days(t,x.w)<=0).length,b=$("glBadge");
+  b.textContent=n?String(n):"";b.hidden=!n;
+  b.title=n?`${n} 個步驟今天要做或已經過期`:"";
+ }
+ function planStatus(pl){
+  const t=todayIso();
+  if(!pl.end)return {k:"open",txt:"沒有截止日"};
+  const n=days(t,pl.end);
+  if(n<0)return {k:"ended",txt:"活動已結束"};
+  return {k:n<=7?"ending":"live",txt:n===0?"今天結束":`還剩 ${n} 天`};
+ }
+ function whenLabel(w){
+  if(!w)return "還沒排日期";
+  const n=days(todayIso(),w);
+  return n<0?`過期 ${-n} 天`:n===0?"今天":n===1?"明天":`${md(w)}（${n} 天後）`;
+ }
+ function renderPick(){
+  const t=todayIso();
+  const live=PROMOS.filter(p=>!(p.end&&p.end<t));
+  const sorted=live.slice().sort((a,b)=>(forTW(b)-forTW(a))||(a.end||"9999").localeCompare(b.end||"9999"));
+  const sel=$("glSel"),cur=sel.value;
+  sel.innerHTML=sorted.length?sorted.map(p=>`<option value="${esc(p.id)}">${has(p.id)?"✓ ":""}${esc(p.title)}${p.end?`（到 ${md(p.end)}）`:""}${forTW(p)?"":"〔非台灣會員〕"}</option>`).join(""):`<option value="">目前沒有進行中的活動</option>`;
+  if(cur&&sorted.some(p=>p.id===cur))sel.value=cur;
+  sel.disabled=!sorted.length;$("glAdd").disabled=!sorted.length;
+  $("glAdd").textContent=has(sel.value)?"打開這個攻略":"加入攻略";
+ }
+ function renderNext(){
+  const t=todayIso(),list=nextList(),dated=list.filter(x=>x.w),undated=list.length-dated.length;
+  const show=dated.slice(0,8);
+  $("glNext").innerHTML=show.length?show.map(({pl,s,w})=>`<li class="${days(t,w)<0?"late":""}"><span class="when">${esc(whenLabel(w))}</span><span>${esc(s.t)}<span class="of">${esc(pl.title)}${!s.date&&s.by?" · 期限":""}</span></span><button class="btn" type="button" data-jump="${esc(pl.id)}" data-step="${esc(s.id)}">前往</button></li>`).join("")
+   :`<li><span></span><span class="gl-empty">${st.plans.length?(list.length?"還沒排日期的步驟可以在下面設定「預計」日期。":"全部完成了！"):"加入一個活動攻略後，這裡會依日期列出要做的事。"}</span><span></span></li>`;
+  $("glNextMeta").textContent=list.length?`共 ${list.length} 個未完成${undated?`，${undated} 個還沒排日期`:""}`:"";
+ }
+ function stepRow(pl,s,i,n){
+  const t=todayIso();
+  const byCls=s.by?(s.done?"ok":days(t,s.by)<0?"late":""):"";
+  return `<li class="gl-step${s.done?" is-done":""}" data-step="${esc(s.id)}">
+   <input type="checkbox" class="ck" data-f="done" ${s.done?"checked":""} aria-label="完成：${esc(s.t)}">
+   <textarea class="gl-in txt" data-f="t" rows="1" maxlength="200" aria-label="步驟內容">${esc(s.t)}</textarea>
+   <span class="act"><button class="ico" type="button" data-act="up" ${i===0?"disabled":""} aria-label="往上移">↑</button><button class="ico" type="button" data-act="down" ${i===n-1?"disabled":""} aria-label="往下移">↓</button><button class="ico" type="button" data-act="note" aria-label="備註" aria-expanded="${s.note||open.has("n:"+s.id)?"true":"false"}">✎</button><button class="ico x" type="button" data-act="del" aria-label="刪除這一步">✕</button></span>
+   <span class="meta"><label>預計 <input type="date" data-f="date" value="${esc(s.date)}"></label>${s.by?`<span class="gl-by ${byCls}">期限 ${md(s.by)}${!s.done&&days(t,s.by)>=0?`（${days(t,s.by)} 天）`:""}</span>`:""}
+    ${s.note||open.has("n:"+s.id)?`<span class="gl-note"><textarea data-f="note" maxlength="500" placeholder="備註，例如要用哪張卡、找誰一起…" aria-label="備註">${esc(s.note)}</textarea></span>`:""}</span></li>`;
+ }
+ function planCard(pl){
+  const n=pl.steps.length,d=pl.steps.filter(s=>s.done).length,stt=planStatus(pl),allDone=n&&d===n;
+  const p=pl.promoId?promoById(pl.promoId):null;
+  const isOpen=!closed.has(pl.id)&&(open.has(pl.id)||!allDone);
+  return `<article class="gl-plan${allDone?" done":""}${stt.k==="ended"?" over":""}" data-plan="${esc(pl.id)}" id="gl-${esc(pl.id)}">
+   <div class="pr-top">${pl.type?`<span class="pr-type">${esc(pl.type)}</span>`:`<span class="pr-type">自訂目標</span>`}<span class="pr-st ${stt.k}">${stt.txt}</span>${allDone?`<span class="gl-done-tag">完成</span>`:""}${pl.end?`<span class="pr-dt">到 ${md(pl.end)}</span>`:""}</div>
+   <div class="gl-head">${pl.promoId?`<h3>${esc(pl.title)}</h3>`:`<input class="gl-in gl-title" data-pf="title" value="${esc(pl.title)}" maxlength="80" aria-label="目標名稱">`}
+    ${pl.link?`<a class="btn" href="${esc(pl.link)}" target="_blank" rel="noopener">看官網說明 ↗</a>`:""}
+    <button class="btn" type="button" data-pact="toggle" aria-expanded="${isOpen}">${isOpen?"收起":"展開"}</button>
+    <button class="btn ghost" type="button" data-pact="delplan">刪除攻略</button></div>
+   <div class="gl-prog"><span>${d} / ${n} 步</span><span class="gl-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${d}" aria-label="完成進度"><i style="width:${n?Math.round(d/n*100):0}%"></i></span></div>
+   ${isOpen?`
+   ${p?`<details class="gl-src"><summary>活動重點</summary><p>${esc(p.summary)}</p>${p.how?`<p><b>怎麼參加：</b>${esc(p.how)}</p>`:""}</details>`:""}
+   ${!pl.promoId?`<label class="ms-hint" style="display:inline-flex;gap:6px;align-items:center">截止日 <input type="date" data-pf="end" value="${esc(pl.end)}" style="border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:2px 6px;color:var(--ink);color-scheme:dark"></label>`:""}
+   <ul class="gl-steps">${pl.steps.map((s,i)=>stepRow(pl,s,i,n)).join("")||`<li class="gl-empty">還沒有步驟，從下面新增。</li>`}</ul>
+   <form class="gl-add" data-addstep><input name="t" maxlength="200" placeholder="新增一個步驟，例如：刷滿 NT$10,000" aria-label="新增步驟" required><input type="date" name="date" aria-label="預計日期"><button class="btn" type="submit">新增</button></form>
+   <details class="gl-pnote"${pl.note?" open":""}><summary>整體備註</summary><textarea data-pf="note" maxlength="1000" placeholder="例如：目標里數、預算、要跟誰一起…" aria-label="整體備註">${esc(pl.note)}</textarea></details>`:""}
+  </article>`;
+ }
+ function renderPlans(){
+  const order={ending:0,live:1,open:2,ended:3};
+  const doneOf=pl=>pl.steps.length&&pl.steps.every(s=>s.done)?1:0;
+  const plans=st.plans.slice().sort((a,b)=>doneOf(a)-doneOf(b)||order[planStatus(a).k]-order[planStatus(b).k]||(a.end||"9999").localeCompare(b.end||"9999"));
+  $("glPlans").innerHTML=plans.length?plans.map(planCard).join(""):`<p class="gl-empty">還沒有攻略。從上面選一個活動加入，或自訂一個目標。</p>`;
+  const done=st.plans.filter(doneOf).length;
+  $("glMeta").textContent=st.plans.length?`${st.plans.length} 個攻略${done?`，${done} 個已完成`:""}`:"";
+ fitAll();
+ }
+ // step text fields grow with their content (fallback where CSS field-sizing isn't supported)
+ const fit=el=>{el.style.height="auto";el.style.height=el.scrollHeight+"px"};
+ const fitAll=()=>{if(!CSS.supports("field-sizing","content"))box.querySelectorAll("textarea.txt").forEach(fit)};
+ function render(){renderPick();renderNext();renderPlans();badge()}
+ const planOf=el=>{const c=el.closest("[data-plan]");return c?st.plans.find(p=>p.id===c.dataset.plan):null};
+ const stepOf=(pl,el)=>{const r=el.closest("[data-step]");return pl&&r?pl.steps.find(s=>s.id===r.dataset.step):null};
+ function focusStep(planId,stepId,sel){
+  const el=document.querySelector(`#gl-${CSS.escape(planId)} [data-step="${CSS.escape(stepId)}"] ${sel||".txt"}`);
+  if(el){el.focus({preventScroll:true});el.closest(".gl-step").scrollIntoView({block:"center",behavior:"smooth"})}
+ }
+ // events
+ $("glSel").addEventListener("change",renderPick);
+ $("glAdd").addEventListener("click",()=>{
+  const id=$("glSel").value;if(!id)return;const existed=has(id);const pl=addFromPromo(id);if(!pl)return;
+  render();$("glMsg").className="ms-msg ok";$("glMsg").textContent=existed?"這個活動已經在攻略裡了。":`已加入「${pl.title}」，共 ${pl.steps.length} 個步驟。`;
+  const card=$("gl-"+pl.id);if(card)card.scrollIntoView({block:"start",behavior:"smooth"});
+ });
+ $("glCustom").addEventListener("click",()=>{
+  const pl={id:uid(),promoId:"",title:"我的目標",link:"",end:"",type:"",created:todayIso(),note:"",steps:[]};
+  st.plans.unshift(pl);open.add(pl.id);persist();render();
+  const el=document.querySelector(`#gl-${CSS.escape(pl.id)} .gl-title`);if(el){el.select();el.focus();el.scrollIntoView({block:"center",behavior:"smooth"})}
+ });
+ $("glNext").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;open.add(b.dataset.jump);closed.delete(b.dataset.jump);renderPlans();focusStep(b.dataset.jump,b.dataset.step)});
+ const box=$("glPlans");
+ box.addEventListener("click",e=>{
+  const pl=planOf(e.target);if(!pl)return;
+  const pa=e.target.closest("[data-pact]");
+  if(pa){
+   if(pa.dataset.pact==="toggle"){if(pa.getAttribute("aria-expanded")==="true"){open.delete(pl.id);closed.add(pl.id)}else{open.add(pl.id);closed.delete(pl.id)}renderPlans()}
+   if(pa.dataset.pact==="delplan"){if(!confirm(`要刪除「${pl.title}」這個攻略嗎？勾選和備註都會一起刪除。`))return;st.plans=st.plans.filter(p=>p!==pl);persist();render()}
+   return;
+  }
+  const a=e.target.closest("[data-act]");if(!a)return;
+  const s=stepOf(pl,a);if(!s)return;const i=pl.steps.indexOf(s);
+  if(a.dataset.act==="del"){pl.steps.splice(i,1);persist();render();return}
+  if(a.dataset.act==="up"&&i>0){pl.steps.splice(i-1,0,pl.steps.splice(i,1)[0]);persist();renderPlans();focusStep(pl.id,s.id,'[data-act="up"]');return}
+  if(a.dataset.act==="down"&&i<pl.steps.length-1){pl.steps.splice(i+1,0,pl.steps.splice(i,1)[0]);persist();renderPlans();focusStep(pl.id,s.id,'[data-act="down"]');return}
+  if(a.dataset.act==="note"){const k="n:"+s.id;if(s.note||open.has(k)){if(!s.note)open.delete(k)}else open.add(k);renderPlans();if(open.has(k))focusStep(pl.id,s.id,"textarea")}
+ });
+ box.addEventListener("change",e=>{
+  const pl=planOf(e.target);if(!pl)return;const el=e.target;
+  if(el.dataset.pf){const f=el.dataset.pf;
+   if(f==="title")pl.title=clip(el.value.trim()||"我的目標",80);
+   if(f==="end")pl.end=isDate(el.value)?el.value:"";
+   if(f==="note")pl.note=clip(el.value,1000);
+   persist();if(f!=="note")render();else renderNext();return}
+  const s=stepOf(pl,el);if(!s||!el.dataset.f)return;
+  const f=el.dataset.f;
+  if(f==="done"){s.done=el.checked;persist();render();return}
+  if(f==="t"){const v=clip(el.value.trim(),200);if(!v){el.value=s.t;return}s.t=v}
+  if(f==="date"){s.date=isDate(el.value)?el.value:"";persist();renderNext();badge();return}
+  if(f==="note")s.note=clip(el.value,500);
+  persist();renderNext();
+ });
+ box.addEventListener("input",e=>{if(e.target.matches("textarea.txt")&&!CSS.supports("field-sizing","content"))fit(e.target)});
+ box.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing&&e.target.matches("textarea.txt")){e.preventDefault();e.target.blur()}});
+ box.addEventListener("submit",e=>{
+  const f=e.target.closest("[data-addstep]");if(!f)return;e.preventDefault();
+  const pl=planOf(f);const t=clip(f.t.value.trim(),200);if(!pl||!t)return;
+  pl.steps.push({id:uid(),t,by:"",date:isDate(f.date.value)?f.date.value:"",note:"",done:false});persist();render();
+  const nf=document.querySelector(`#gl-${CSS.escape(pl.id)} [data-addstep] input[name=t]`);if(nf)nf.focus();
+ });
+ function enter(){render()}
+ return {enter,badge,has,addFromPromo};
+})();
+
 // ---------- Asia Miles official promotions ----------
 const PR=(function(){
  const SEEN="rtw-promos-seen",OPT="rtw-promos-opt";
@@ -1948,7 +2222,7 @@ const PR=(function(){
    ${p.how?`<p class="pr-how"><b>怎麼參加：</b>${esc(p.how)}</p>`:""}
    <div class="pr-foot">${mk?`<span class="pr-mk${forTW(p)?"":" no"}">${forTW(p)?"適用：":"僅限："}${esc(mk)}會員</span>`:""}
     ${mine.length?`<span class="pr-mine">你的 ${mine.map(c=>esc(c.bank+" "+c.name)).join("、")} 可以用</span>`:""}
-    ${p.link?`<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">看官網說明 ↗</a>`:""}</div></li>`;
+    ${p.link?`<a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener">看官網說明 ↗</a>`:""}${st.k!=="ended"?`<button class="btn gl-go" type="button" data-goal="${esc(p.id)}">${GL.has(p.id)?"看我的攻略":"加入攻略"}</button>`:""}</div></li>`;
  }
  function render(){
   const pool=LIST.filter(p=>!opt.tw||forTW(p));
@@ -1974,6 +2248,9 @@ const PR=(function(){
  $("prTypes").addEventListener("click",e=>{const b=e.target.closest("[data-prtype]");if(!b)return;opt.type=b.dataset.prtype;saveOpt();render()});
  $("prTw").addEventListener("change",e=>{opt.tw=e.target.checked;saveOpt();render();badge()});
  $("prStripGo").addEventListener("click",()=>showTab("promos",true));
+ document.getElementById("tab-promos").addEventListener("click",e=>{const b=e.target.closest("[data-goal]");if(!b)return;
+  const pl=GL.addFromPromo(b.dataset.goal);if(!pl)return;showTab("goals",true);
+  const c=document.getElementById("gl-"+pl.id);if(c)c.scrollIntoView({block:"start",behavior:"smooth"})});
  return {enter,badge};
 })();
 
