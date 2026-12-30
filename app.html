@@ -799,7 +799,7 @@ textarea.gl-in.txt{resize:none;overflow:hidden;line-height:1.5;display:block;fie
   <button class="mini" id="mini" type="button" aria-label="跳到里數與規則檢查"><span><small>總飛行距離</small><b id="miniDist">0</b> 哩</span><span><small id="miniCab">商務艙</small><b id="miniMiles">–</b> 里</span><span class="st" id="miniSt"></span></button>
 
   <footer>
-    本工具非國泰航空官方工具。機場清單是 16 家寰宇一家成員目前有飛的 880 個機場，整理自維基百科各航空公司航點列表與維基數據（2026 年 10 月）；直飛航線整理自公開的 <a href="https://github.com/Jonty/airline-route-data" target="_blank" rel="noopener">airline-route-data</a> 資料集（<span id="routesDate">每週自動更新</span>），可能漏掉季節班或剛開的新航線。級距表與規則在 2026 年 12 月對照過國泰官網，陸路段的距離在這裡不計入飛行距離；實際里數、可兌換的航空公司與規則以
+    本工具非國泰航空官方工具。機場清單是 16 家寰宇一家成員目前有飛的 880 個機場，整理自維基百科各航空公司航點列表與維基數據（2026 年 10 月）；直飛航線整理自公開的 <a href="https://github.com/Jonty/airline-route-data" target="_blank" rel="noopener">airline-route-data</a> 資料集（<span id="routesDate">每週自動檢查</span>），可能漏掉季節班或剛開的新航線。級距表與規則在 2026 年 12 月對照過國泰官網，陸路段的距離在這裡不計入飛行距離；實際里數、可兌換的航空公司與規則以
     <a href="https://www.cathaypacific.com/" target="_blank" rel="noopener">國泰航空官網</a> 及客服為準。查空位請到官網的「以里數兌換」頁面逐段搜尋。距離以大圓距離估算，與官方數字可能有幾哩差異。地球夜景影像：NASA Earth Observatory「Earth's City Lights」。
   </footer>
 </div>
@@ -828,9 +828,12 @@ try{const dn=new Intl.DisplayNames(["zh-TW"],{type:"region"});regionName=c=>{try
 const AP={};
 RAW.split(";").forEach(r=>{const [c,zh,zhA,en,enA,cc,la,lo,al]=r.split("|");AP[c]={c,zh,zhA,en,enA,cc,cn:regionName(cc),lat:+la,lon:+lo,al:(al.match(/../g)||[])}});
 const serves=(code,al)=>!!(AP[code]&&AP[code].al.includes(al));
-// nonstop routes flown by oneworld members between these airports (from the public airline-route-data set, updated 2026-09)
+// nonstop routes flown by oneworld members between these airports (from the public airline-route-data set)
 const ROUTES=window.ROUTES_RAW||"";
-const ROUTES_DATE=window.ROUTES_UPDATED||"";
+// date of the upstream data itself; ROUTES_UPDATED is only when routes.js was generated
+const ROUTES_DATE=window.ROUTES_SOURCE_DATE||"";
+const ROUTES_AGE=ROUTES_DATE?Math.floor((Date.now()-new Date(ROUTES_DATE+"T00:00:00+08:00"))/864e5):null;
+const ROUTES_STALE=ROUTES_AGE!==null&&ROUTES_AGE>60;
 const RT=new Map();ROUTES.split(";").forEach(r=>{const [a,list]=r.split(":");(list||"").split(",").forEach(e=>{if(e)RT.set(a+e.slice(0,3),e.slice(3).match(/../g)||[])})});
 const nonstopAll=(a,b)=>{const x=new Set([...(RT.get(a+b)||[]),...(RT.get(b+a)||[])]);return AIRLINES.map(y=>y[0]).filter(c=>x.has(c))};
 const flies=(a,b,al)=>nonstopAll(a,b).includes(al);
@@ -912,6 +915,7 @@ function rules(a){
  S.forEach((s,i)=>{if(s.kind!=="f"||!s.al||!s.from||!s.to||notServed.includes(i)||flies(s.from,s.to,s.al))return;
   const others=nonstopAll(s.from,s.to).map(c=>ALN[c]),L=legInfo(s.from,s.to);
   R.push(["bad",`第 ${i+1} 段：${ALN[s.al]}沒有 ${s.from}→${s.to} 的直飛`,others.length?`這段有直飛的是：${others.join("、")}，換成其中一家就好。`:L&&L.hub?`寰宇一家沒有這段直飛，要在中間轉機，例如經 ${AP[L.hub].zh}（${L.hub}）。把轉機點補成一段，轉機次數才會算對。`:"寰宇一家沒有這段直飛，試著換一個機場。"])});
+ if(ROUTES_STALE&&R.some(r=>r[0]==="bad"&&r[1].includes("直飛")))R.push(["note","航線資料可能過舊",`上面的直飛判斷用的是 ${ROUTES_DATE} 的航線資料。如果你確定有這班直飛，以國泰官網查到的為準。`]);
  if(a.missingAl.length)R.push(["todo",`第 ${a.missingAl.join("、")} 段還沒選航空公司`,"每段航班都要選一家寰宇一家航空，才能檢查家數規則。"]);
  if(a.carriers.length>=need)R.push(["ok",`航空公司 ${a.carriers.length} 家 ✓`,`${names}。${hasCX?"有搭國泰時至少要 3 家。":"沒搭國泰時至少要 2 家。"}`]);
  else if(a.carriers.length||!a.missingAl.length&&a.n)R.push(["bad",`航空公司要 ${need} 家以上，目前 ${a.carriers.length} 家`,hasCX?`行程有搭國泰，所以總共要搭 3 家以上寰宇一家航空；目前是 ${names}。把其中一段換成別家飛，例如英國航空、美國航空或芬蘭航空。`:`沒有搭國泰時，至少要搭 2 家寰宇一家航空；目前是 ${names}。把其中一段換成另一家。`]);
@@ -1579,7 +1583,7 @@ function suggestions(ctx,plan){
   if(plan.stops<5&&room>=300)S.push({cls:"good",html:`離下一區還有 ${fmt(room)} 哩。在這個範圍內順路多加一站（還有 ${5-plan.stops} 次停留可用），<b>里數完全不變</b>。`});
   else if(room<800)S.push({html:`離下一區只剩 ${fmt(room)} 哩，之後手動改航段時要注意，跨過去就要多付 ${fmt(CHART[plan.zone+1][cabinIdx(cab)]-price)} 里。`})}
  if(!plan.alOk)S.push({cls:"warn",html:"這條路線能飛的航空公司太少，湊不到規定的家數。套用後可以在下方把其中一段換成別家，或加一站換航空公司。"});
- S.push({html:`小提醒：直飛航線來自公開航線資料（${ROUTES_DATE?ROUTES_DATE+" ":""}更新），季節班或剛開的新航線可能沒收錄。空位要到國泰官網查，套用後可以用下方的「查空位清單」一段一段確認。`});
+ S.push({cls:ROUTES_STALE?"warn":"",html:`${ROUTES_STALE?`<b>航線資料可能過舊</b>：資料截至 ${ROUTES_DATE}，已經 ${ROUTES_AGE} 天沒有更新，之後新開或停飛的航線不會反映在這裡。`:`小提醒：直飛航線來自公開航線資料${ROUTES_DATE?`（資料截至 ${ROUTES_DATE}）`:""}，季節班或剛開的新航線可能沒收錄。`}空位要到國泰官網查，套用後可以用下方的「查空位清單」一段一段確認。`});
  return S;
 }
 const QKEY="rtw-planner-q";
@@ -1649,7 +1653,7 @@ function initQuick(){let s=null;try{s=JSON.parse(localStorage.getItem(QKEY)||"nu
  showOrigin();if(s&&s.q){qinput.value=s.q;runQuick()}}
 
 
-(function(){const el=document.getElementById("routesDate");if(el&&ROUTES_DATE)el.textContent=ROUTES_DATE+" 更新";})();
+(function(){const el=document.getElementById("routesDate");if(el&&ROUTES_DATE)el.textContent=`資料截至 ${ROUTES_DATE}${ROUTES_STALE?`，已 ${ROUTES_AGE} 天沒有更新`:""}`})();
 // ---------- tabs ----------
 const TABS=[...document.querySelectorAll('.tabs [role="tab"]')];
 const TAB_NAMES=TABS.map(t=>t.dataset.tab);
