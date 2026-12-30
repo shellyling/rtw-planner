@@ -26,7 +26,7 @@
 | `data/earth-night.jpg` | 3D 地球的夜景城市燈光影像（NASA Earth Observatory「Earth's City Lights」，公有領域，已調亮配合網站配色；3D 地球和平面地圖共用） |
 | `data/d3.min.js` | 畫地圖用的 d3 程式庫（v7.9.0，ISC 授權），放在 repo 裡不從外部網站載入 |
 | `data/echarts-world.js` | 世界地圖輪廓資料（取自 Apache ECharts 4.9.0，Apache 2.0 授權） |
-| `data/routes.js` | 直飛航線表，**每週自動更新，請不要手動修改** |
+| `data/routes.js` | 直飛航線表，**每週自動檢查上游有沒有新資料，請不要手動修改**。`ROUTES_SOURCE_DATE` 是上游資料的日期，網站顯示的就是這個 |
 | `scripts/build_routes.py` | 產生航線表的程式 |
 | `.github/workflows/update-routes.yml` | 每週一自動更新航線並重新發布網站 |
 | `apps-script/Code.gs` | 亞萬點數紀錄的 Google 試算表後台（貼到 Apps Script 用） |
@@ -37,7 +37,7 @@
 
 1. 下載 [airline-route-data](https://github.com/Jonty/airline-route-data) 最新的全球航線資料
 2. 篩出寰宇一家在本站機場之間的直飛航線，產生新的 `data/routes.js`
-3. 航線有變動才 commit 回 repo
+3. 航線或上游資料日期有變動才 commit 回 repo
 4. 重新發布 GitHub Pages 網站
 
 想立刻更新：到 repo 的 **Actions** 分頁 → 左邊選「更新航線並發布網站」→ 右邊按 **Run workflow**。
@@ -105,9 +105,10 @@
 - GitHub 規定：repo 超過 60 天沒有任何 commit，排程會被自動暫停。航線有變動時機器人會自動 commit，通常不會發生；如果 Actions 頁面出現暫停提示，按一下重新啟用即可。
 - 首頁是 `index.html`，工具本體是 `app.html`；兩頁在同一個網址底下，瀏覽器裡的行程、攻略等紀錄共用
 - 行程、查空位紀錄存在使用者自己的瀏覽器裡，換網址（例如從 claude.ai 換到 GitHub Pages）後看不到舊紀錄。
-- 航線資料可能漏掉季節班或剛開的新航線。
+- 航線資料可能漏掉季節班或剛開的新航線。上游（airline-route-data）不一定每週更新；超過 60 天沒更新時，網站會顯示「航線資料可能過舊」。
 
 ## 版本紀錄
+- **2026-12-30**：航線資料改為顯示上游資料的實際日期（目前是 2026-09-25，原本顯示的是產生檔案的日期）；超過 60 天沒更新時，在快速規劃、規則檢查和頁尾提醒資料可能過舊
 - **2026-12-30**：對照國泰官網核對環球票規則與里數（13 區級距表全部一致）。規則檢查新增「同一個城市只能停留或開口 1 次，不能停在出發或終點城市」（同城市的不同機場算同一個）；快速規劃的「改成停留」不再建議重複停留同一個城市；「同一機場經過超過 2 次」改成提醒；名詞小辭典補上一城一次、混搭艙等計價與核對日期
 - **2026-12-30**：最新活動更新（合併 12/16、12/23、12/30 三次每週排程）：新增聖誕兌換機票里數回贈、小樹點換亞萬 2027 年變貴提醒、台新 Point 換亞萬回饋、台新聯名卡首刷禮與購票折扣、雙 12 會員優惠、日本 LaLaport／三井 Outlet 與韓國新世界免稅店里數加碼、新合作夥伴「老闆吃肉」；台新聯名卡生日月優惠更新為 2027 年版；刪除已結束的 Happy Glow-Up
 - **2026-12-02**：新增首頁（landing page）：大標題「A thousand miles begins with one step.」（Outfit 字型，來自 Google Fonts），介紹五大功能與新手三步驟、轉動的夜景地球與繞行小飛機、資料規模、快結束的亞萬活動；回訪時顯示上次排的行程和攻略還沒完成的步驟。原本的網站移到 `app.html`，左上角加「回首頁」；舊的 `index.html#promos` 這類連結會自動轉到 `app.html` 對應分頁
