@@ -170,9 +170,10 @@ select.al{border:1px solid var(--line);background:var(--bg);border-radius:8px;pa
 .rules li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:8px 10px;border-radius:8px;font-size:14px}
 .rules li.ok{background:var(--ok-bg)}
 .rules li.bad{background:var(--bad-bg)}
-.rules li.todo{background:var(--todo-bg)}
+.rules li.todo,.rules li.note{background:var(--todo-bg)}
+.gloss-src{font-size:13px;color:var(--muted);margin:10px 0 0}.gloss-src a{color:var(--teal)}
 .rules .dot{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--teal-ink);margin-top:1px}
-.rules .ok .dot{background:var(--ok)} .rules .bad .dot{background:var(--bad)} .rules .todo .dot{background:var(--todo)}
+.rules .ok .dot{background:var(--ok)} .rules .bad .dot{background:var(--bad)} .rules .todo .dot,.rules .note .dot{background:var(--todo)}
 .rules p{margin:0}
 .rules .fix{font-size:13px;color:var(--muted);margin-top:2px}
 .verdict{font-weight:700;padding:8px 12px;border-radius:8px;font-size:14px}
@@ -635,13 +636,16 @@ textarea.gl-in.txt{resize:none;overflow:hidden;line-height:1.5;display:block;fie
     <summary>名詞小辭典與級距表</summary>
     <dl>
       <dt>停留</dt><dd>在一個城市待超過 24 小時，可以出機場好好玩。整趟最多 5 次。</dd>
+      <dt>一城一次</dt><dd>同一個城市整趟只能停留或開口 1 次，也不能停在出發或終點的城市。同城市的不同機場算同一個，例如成田和羽田。24 小時內的轉機不受這條限制。</dd>
       <dt>轉機</dt><dd>在一個城市 24 小時內就搭下一班飛機離開。整趟最多 2 次。</dd>
       <dt>開口</dt><dd>某一段不搭飛機，自己坐火車或巴士到另一個機場再飛。例如飛到雪梨，自己坐車到墨爾本再搭機。最後降落的機場和出發機場不同（例如台北出發、高雄回來）也算一次。整趟最多 2 次。</dd>
       <dt>寰宇一家</dt><dd>國泰所屬的航空聯盟。這種票只能搭聯盟內的航空公司：不搭國泰時至少要 2 家，有搭國泰時至少要 3 家。</dd>
       <dt>回到出發國</dt><dd>這是來回型的票，最後一段要回到出發的國家或地區。</dd>
       <dt>級距</dt><dd>依總飛行距離分成 13 區，每區一個固定價格。最遠可以飛 50,000 哩。此類票不提供特選經濟艙。</dd>
+      <dt>混搭艙等</dt><dd>不同航段可以訂不同艙等，但整張票的里數按最高的艙等算。例如只有一段坐商務艙，整張票都是商務艙的里數。</dd>
     </dl>
     <div class="tablewrap"><table id="chart"><thead><tr><th>區</th><th>總飛行距離（哩）</th><th>經濟艙</th><th>商務艙</th><th>頭等艙</th></tr></thead><tbody></tbody></table></div>
+    <p class="gloss-src">規則與里數在 2026-12-30 對照過國泰台灣官網的<a href="https://flights.cathaypacific.com/zh_TW/redeem-flights/flight-award-chart.html" target="_blank" rel="noopener">換算表 ↗</a>和<a href="https://www.cathaypacific.com/content/dam/focal-point/cx/membership/programme-update/Cathay-membership-programme-conditions-of-use-2027-enTW.pdf" target="_blank" rel="noopener">2027 年使用條件第 28 條 ↗</a>。里數不含稅金與燃油附加費。</p>
   </details>
 
   </div>
@@ -795,7 +799,7 @@ textarea.gl-in.txt{resize:none;overflow:hidden;line-height:1.5;display:block;fie
   <button class="mini" id="mini" type="button" aria-label="跳到里數與規則檢查"><span><small>總飛行距離</small><b id="miniDist">0</b> 哩</span><span><small id="miniCab">商務艙</small><b id="miniMiles">–</b> 里</span><span class="st" id="miniSt"></span></button>
 
   <footer>
-    本工具非國泰航空官方工具。機場清單是 16 家寰宇一家成員目前有飛的 880 個機場，整理自維基百科各航空公司航點列表與維基數據（2026 年 10 月）；直飛航線整理自公開的 <a href="https://github.com/Jonty/airline-route-data" target="_blank" rel="noopener">airline-route-data</a> 資料集（<span id="routesDate">每週自動更新</span>），可能漏掉季節班或剛開的新航線。級距表與規則整理自公開資料（2026 年 10 月整理），陸路段的距離在這裡不計入飛行距離；實際里數、可兌換的航空公司與規則以
+    本工具非國泰航空官方工具。機場清單是 16 家寰宇一家成員目前有飛的 880 個機場，整理自維基百科各航空公司航點列表與維基數據（2026 年 10 月）；直飛航線整理自公開的 <a href="https://github.com/Jonty/airline-route-data" target="_blank" rel="noopener">airline-route-data</a> 資料集（<span id="routesDate">每週自動更新</span>），可能漏掉季節班或剛開的新航線。級距表與規則在 2026 年 12 月對照過國泰官網，陸路段的距離在這裡不計入飛行距離；實際里數、可兌換的航空公司與規則以
     <a href="https://www.cathaypacific.com/" target="_blank" rel="noopener">國泰航空官網</a> 及客服為準。查空位請到官網的「以里數兌換」頁面逐段搜尋。距離以大圓距離估算，與官方數字可能有幾哩差異。地球夜景影像：NASA Earth Observatory「Earth's City Lights」。
   </footer>
 </div>
@@ -831,6 +835,12 @@ const RT=new Map();ROUTES.split(";").forEach(r=>{const [a,list]=r.split(":");(li
 const nonstopAll=(a,b)=>{const x=new Set([...(RT.get(a+b)||[]),...(RT.get(b+a)||[])]);return AIRLINES.map(y=>y[0]).filter(c=>x.has(c))};
 const flies=(a,b,al)=>nonstopAll(a,b).includes(al);
 const AP_LIST=Object.values(AP);
+// airports that count as the same city (Cathay allows one stopover or open jaw per city, not per airport)
+const SAME_CITY=[["TPE","TSA"],["NRT","HND"],["KIX","ITM"],["ICN","GMP"],["PEK","PKX"],["PVG","SHA"],["CTU","TFU"],["SIN","QPG"],["PNH","KTI"],["DOH","DIA"],["IST","SAW"],["LHR","LGW","LCY","STN"],["CDG","ORY"],["MXP","LIN"],["BER","TXL"],["ATH","HEW"],["SVO","DME"],["TFS","TFN"],["JFK","LGA","EWR"],["DCA","IAD"],["IAH","HOU"],["YUL","YMX"],["LAD","NBJ"]];
+const CITY_OF={};SAME_CITY.forEach(g=>g.forEach(c=>CITY_OF[c]=g[0]));
+const cityOf=c=>CITY_OF[c]||c;
+const CITY_ZH={TPE:"台北",NRT:"東京",KIX:"大阪",ICN:"首爾",PEK:"北京",PVG:"上海",CTU:"成都",LHR:"倫敦",JFK:"紐約",DCA:"華盛頓"};
+const cityName=k=>CITY_ZH[k]||AP[k]&&AP[k].zh||k;
 
 const EXAMPLES={
  east:[["TPE","HKG","CX","t","f"],["HKG","LHR","CX","s","f"],["LHR","MAD","IB","s","f"],["MAD","JFK","IB","s","f"],["JFK","LAX","AA","s","f"],["LAX","HKG","CX","t","f"],["HKG","TPE","CX","s","f"]],
@@ -869,7 +879,19 @@ function analyze(){
  const missingAl=S.map((s,i)=>s.kind==="f"&&!s.al?i+1:0).filter(Boolean);
  const visits={};const bump=c=>{if(c)visits[c]=(visits[c]||0)+1};
  if(first)bump(first.from);S.forEach((s,i)=>{bump(s.to);if(i>0&&s.from&&s.from!==S[i-1].to)bump(s.from)});
- return {n,complete,flown,stops,transfers,oj,carriers,missingAl,visits,first,last};
+ // each stopover / open jaw uses up its city; a surface sector inside one city stays one visit
+ const cityUse={};let grp=null;
+ S.forEach((s,i)=>{
+  if(i>=n-1)return;
+  if(s.kind!=="x"||!grp)grp=new Set();
+  const nx=S[i+1],gap=!!(s.to&&nx.from&&nx.from!==s.to),ground=s.kind==="x"||nx.kind==="x";
+  const here=[];if(s.to&&(s.stop!=="t"||gap||ground))here.push(s.to);if(gap)here.push(nx.from);
+  here.map(cityOf).forEach(k=>{if(!grp.has(k)){grp.add(k);cityUse[k]=(cityUse[k]||0)+1}});
+ });
+ const ends=new Set();if(first&&first.from)ends.add(cityOf(first.from));
+ if(complete&&n>1&&AP[last.to].cc===AP[first.from].cc)ends.add(cityOf(last.to));
+ const cityTwice=Object.keys(cityUse).filter(k=>cityUse[k]>1&&!ends.has(k)),cityEnds=Object.keys(cityUse).filter(k=>ends.has(k));
+ return {n,complete,flown,stops,transfers,oj,carriers,missingAl,visits,first,last,cityUse,cityTwice,cityEnds};
 }
 function rules(a){
  const R=[];const S=state.segs;
@@ -896,13 +918,16 @@ function rules(a){
  // counts
  if(a.stops>5)R.push(["bad",`停留 ${a.stops} 次，超過上限 5 次`,"把其中一站改成「轉機」（24 小時內離開），或刪掉一站。"]);
  else R.push(["ok",`停留 ${a.stops} / 5 次 ✓`,"在一個城市待超過 24 小時就算停留。"]);
- if(a.transfers>2)R.push(["bad",`轉機 ${a.transfers} 次，超過上限 2 次`,a.stops<5?"把一站改成「停留」（停留還有額度），或找直飛航班省掉轉機。":"停留額度也滿了，試著改搭直飛或刪掉一站。"]);
+ if(a.transfers>2)R.push(["bad",`轉機 ${a.transfers} 次，超過上限 2 次`,a.stops<5?"把一站改成「停留」（停留還有額度，但同一個城市只能停留 1 次），或找直飛航班省掉轉機。":"停留額度也滿了，試著改搭直飛或刪掉一站。"]);
  else R.push(["ok",`轉機 ${a.transfers} / 2 次 ✓`,"24 小時內就離開的中途站算轉機。"]);
  if(a.oj.length>2)R.push(["bad",`開口 ${a.oj.length} 次，超過上限 2 次`,"減少自己走陸路的段落，或讓下一段從上一段降落的同一個機場出發。"]);
  else R.push(["ok",`開口 ${a.oj.length} / 2 次 ✓`,"自己走陸路、或終點機場和起點不同，各算一次。"]);
+ if(a.cityTwice.length)R.push(["bad",`${a.cityTwice.map(cityName).join("、")} 停留或開口超過 1 次`,"同一個城市整趟只能停留或開口 1 次，同城市的不同機場（例如成田和羽田）算同一個。把其中一次改成「轉機」（24 小時內離開），或換一個城市停。"]);
+ if(a.cityEnds.length)R.push(["bad",`不能在 ${a.cityEnds.map(cityName).join("、")} 停留或開口`,"行程中途不能停留在出發或終點的城市。把這一站改成「轉機」，或換一個城市停。"]);
+ if(!a.cityTwice.length&&!a.cityEnds.length&&Object.keys(a.cityUse).length)R.push(["ok","每個城市只停留或開口 1 次 ✓","同一個城市不能重複停留，也不能停在出發或終點的城市。"]);
  if(a.flown>50000)R.push(["bad",`總飛行距離 ${fmt(a.flown)} 哩，超過 50,000 哩上限`,"刪掉一段長程航班，或改成比較順路的轉機點。"]);
  const many=Object.entries(a.visits).filter(([,v])=>v>2);
- if(many.length)R.push(["bad",`${many.map(([c])=>`${AP[c].zh}（${c}）`).join("、")} 經過超過 2 次`,"同一個機場整趟最多經過 2 次，試著換一個轉機點。"]);
+ if(many.length)R.push(["note",`${many.map(([c])=>`${AP[c].zh}（${c}）`).join("、")} 經過超過 2 次`,"官網條款沒有寫同一個機場能經過幾次，但重複太多次可能開不了票，訂票前先問國泰客服。"]);
  return R;
 }
 
@@ -1442,28 +1467,33 @@ const popc=m=>{let c=0;while(m){c+=m&1;m>>=1}return c};
 // Held-Karp over (places visited, last airport, transfers used, extra stopovers at connection points)
 function solve(places,O){
  const n=places.length,A=[],own=[];
- places.forEach((p,i)=>p.codes.forEach(c=>{A.push(c);own.push(i)}));
+ const home=cityOf(O);
+ places.forEach((p,i)=>p.codes.forEach(c=>{if(cityOf(c)===home)return;A.push(c);own.push(i)}));
+ const shared=A.some((c,i)=>A.some((d,j)=>own[i]!==own[j]&&cityOf(c)===cityOf(d)));
  const NA=A.length,NM=1<<n,T=3,E=6,size=NM*NA*T*E;
  const cost=new Float64Array(size).fill(Infinity),dd=new Float64Array(size),prev=new Int32Array(size).fill(-1),how=new Int8Array(size);
  const id=(m,l,t,e)=>((m*NA+l)*T+t)*E+e;
  const relax=(i,c,d,p,h)=>{if(d<=50000&&c<cost[i]){cost[i]=c;dd[i]=d;prev[i]=p;how[i]=h}};
+ // cities already used for a stopover on the way to state s
+ const usedBy=s=>{const u=new Set([home]);while(s>=0){const l=Math.floor(s/(T*E))%NA,p=prev[s];u.add(cityOf(A[l]));if(how[s]===2)u.add(cityOf(legInfo(p>=0?A[Math.floor(p/(T*E))%NA]:O,A[l]).hub));s=p}return u};
  const LM=[];for(let i=0;i<NA;i++)for(let j=0;j<NA;j++)LM[i*NA+j]=own[i]===own[j]?null:legInfo(A[i],A[j]);
  A.forEach((c,l)=>{const L=legInfo(O,c);if(!L)return;const m=1<<own[l];
   if(L.parts.length===1)relax(id(m,l,0,0),L.d,L.d,-2,0);
-  else{relax(id(m,l,1,0),L.d+P_TRANSFER,L.d,-2,1);relax(id(m,l,0,1),L.d+P_HUBSTOP,L.d,-2,2)}});
+  else{relax(id(m,l,1,0),L.d+P_TRANSFER,L.d,-2,1);if(cityOf(L.hub)!==home&&cityOf(L.hub)!==cityOf(c))relax(id(m,l,0,1),L.d+P_HUBSTOP,L.d,-2,2)}});
  for(let m=1;m<NM;m++){const pc=popc(m);if(pc>5)continue;
   for(let l=0;l<NA;l++){if(!(m>>own[l]&1))continue;
    for(let t=0;t<T;t++)for(let e=0;e<E;e++){const s=id(m,l,t,e),c=cost[s];if(c===Infinity)continue;
-    for(let l2=0;l2<NA;l2++){if(m>>own[l2]&1)continue;const L=LM[l*NA+l2];if(!L)continue;
+    let U=null;const used=k=>(U||(U=usedBy(s))).has(cityOf(k));
+    for(let l2=0;l2<NA;l2++){if(m>>own[l2]&1)continue;const L=LM[l*NA+l2];if(!L)continue;if((e||shared)&&used(A[l2]))continue;
      const m2=m|1<<own[l2],pc2=pc+1,d2=dd[s]+L.d;
      if(L.parts.length===1){if(pc2+e<=5)relax(id(m2,l2,t,e),c+L.d,d2,s,0)}
-     else{if(t<2&&pc2+e<=5)relax(id(m2,l2,t+1,e),c+L.d+P_TRANSFER,d2,s,1);if(pc2+e+1<=5)relax(id(m2,l2,t,e+1),c+L.d+P_HUBSTOP,d2,s,2)}}}}}
+     else{if(t<2&&pc2+e<=5)relax(id(m2,l2,t+1,e),c+L.d+P_TRANSFER,d2,s,1);if(pc2+e+1<=5&&!used(L.hub)&&cityOf(L.hub)!==cityOf(A[l2]))relax(id(m2,l2,t,e+1),c+L.d+P_HUBSTOP,d2,s,2)}}}}}
  // close the loop back to the origin airport
  const best={};
  for(let m=1;m<NM;m++){const pc=popc(m);if(pc>5)continue;
   for(let l=0;l<NA;l++){if(!(m>>own[l]&1))continue;const L=legInfo(A[l],O);if(!L)continue;
    for(let t=0;t<T;t++)for(let e=0;e<E;e++){const s=id(m,l,t,e),c=cost[s];if(c===Infinity)continue;const d=dd[s]+L.d;if(d>50000)continue;
-    const opts=L.parts.length===1?[[c+L.d,0]]:[t<2?[c+L.d+P_TRANSFER,1]:null,pc+e+1<=5?[c+L.d+P_HUBSTOP,2]:null].filter(Boolean);
+    const opts=L.parts.length===1?[[c+L.d,0]]:[t<2?[c+L.d+P_TRANSFER,1]:null,pc+e+1<=5&&!usedBy(s).has(cityOf(L.hub))?[c+L.d+P_HUBSTOP,2]:null].filter(Boolean);
     opts.forEach(([cc,h])=>{if(!best[m]||cc<best[m].cost)best[m]={cost:cc,d,s,h}})}}}
  const path=m=>{const b=best[m];if(!b)return null;const out=[{to:O,how:b.h}];let s=b.s;
   while(s>=0){const l=Math.floor(s/(T*E))%NA;out.unshift({to:A[l],how:how[s]});s=prev[s]}return out};
@@ -1482,6 +1512,12 @@ function assignAl(legs){
  legs.forEach((l,i)=>l.al=l.als[pick[i]]);
  return ok(pick);
 }
+// connections that may become a stopover: city not used yet, and not where the trip starts or ends
+function freeStops(legs){
+ const mid=legs.slice(0,-1),used=new Set([cityOf(legs[0].from),cityOf(legs[legs.length-1].to),...mid.filter(l=>l.stop==="s").map(l=>cityOf(l.to))]);
+ let left=5-mid.filter(l=>l.stop==="s").length;
+ return mid.filter(l=>{const k=cityOf(l.to);if(l.stop!=="t"||left<=0||used.has(k))return false;used.add(k);left--;return true});
+}
 function buildPlan(ctx,mask,hubStops){
  const steps=ctx.sol.path(mask);if(!steps)return null;
  const legs=[];let cur=ctx.O;
@@ -1490,7 +1526,7 @@ function buildPlan(ctx,mask,hubStops){
   else{legs.push({...L.parts[0],stop:st.how===2?"s":"t",hub:true});legs.push({...L.parts[1],stop:"s",place:!last})}
   cur=st.to});
  let stops=legs.slice(0,-1).filter(l=>l.stop==="s").length;
- if(hubStops)legs.forEach((l,i)=>{if(i<legs.length-1&&l.stop==="t"&&stops<5){l.stop="s";stops++}});
+ if(hubStops)freeStops(legs).forEach(l=>{l.stop="s";stops++});
  const alOk=assignAl(legs);
  const d=legs.reduce((a,l)=>a+dist(l.from,l.to),0);
  const segs=legs.map(l=>({from:l.from,to:l.to,al:l.al,stop:l.stop,kind:"f"}));
@@ -1519,7 +1555,7 @@ function suggestions(ctx,plan){
  const S=[],full=(1<<ctx.places.length)-1,cab=state.cabin,price=priceOf(plan.d);
  // places that could not fit
  if(plan.dropped.length){
-  const why=ctx.places.length>5?`停留最多 5 次，你列了 ${ctx.places.length} 個地方，所以要有 ${plan.dropped.length} 個另外安排。`:"有些地方接不進同一張票（距離超過 50,000 哩或找不到寰宇一家航線）。";
+  const why=ctx.places.length>5?`停留最多 5 次，你列了 ${ctx.places.length} 個地方，所以要有 ${plan.dropped.length} 個另外安排。`:"有些地方接不進同一張票（距離超過 50,000 哩、找不到寰宇一家航線，或跟別站是同一個城市）。";
   const items=plan.dropped.map(p=>{const s=sideTrip(p,plan);if(!s)return `<b>${p.label}</b>：找不到順路的寰宇一家航線，建議另外買票。`;
    const near=s.d<=450?"距離很近，搭火車、巴士或另買廉航都方便":s.d<=1600?"短程航線，另買一張便宜機票最划算":"距離較遠，可以另買機票，或考慮下次再去";
    return `<b>${p.label}</b>：從 ${apName(s.from)} 到 ${apName(s.to)} 約 ${fmt(s.d)} 哩，${near}。`});
@@ -1531,9 +1567,9 @@ function suggestions(ctx,plan){
    S.push({html:`也可以改成不排 <b>${pl.dropped.map(p=>p.label).join("、")}</b>：${fmt(pl.d)} 哩，${cabName(cab)} ${fmt(priceOf(pl.d))} 里（${diff===0?"一樣":diff>0?"多 "+fmt(diff):"省 "+fmt(-diff)} 里）。`,act:{mask:pl.mask},btn:"看這個方案"})});
  }
  // turn connections into free stopovers
- const trs=plan.legs.slice(0,-1).filter(l=>l.stop==="t");
- if(trs.length&&plan.stops<5){const k=Math.min(trs.length,5-plan.stops);
-  S.push({cls:"good",html:`你還有 ${5-plan.stops} 次停留額度。在 ${trs.slice(0,k).map(l=>apName(l.to)).join("、")} 轉機時可以改成停留，多玩一站，<b>不用多付里數</b>。`,act:{mask:plan.mask,hubStops:true},btn:"改成停留"})}
+ const trs=freeStops(plan.legs);
+ if(trs.length){
+  S.push({cls:"good",html:`你還有 ${5-plan.stops} 次停留額度。在 ${trs.map(l=>apName(l.to)).join("、")} 轉機時可以改成停留，多玩一站，<b>不用多付里數</b>。`,act:{mask:plan.mask,hubStops:true},btn:"改成停留"})}
  // dropping one place to fall into a cheaper zone
  if(plan.mask===full&&plan.included.length>1){const opts=[];
   plan.included.forEach(p=>{const i=ctx.places.indexOf(p),m=plan.mask&~(1<<i);if(!ctx.sol.best[m])return;const pl=buildPlan(ctx,m,false);if(!pl)return;const save=price-priceOf(pl.d);if(save>=10000)opts.push([save,pl,p])});
@@ -1560,7 +1596,7 @@ function runQuick(){
  splitQuery(q).forEach(tok=>{const p=parsePlace(tok);if(!p)return;
   if(p.bad){chips.push(`<span class="bad" title="看不懂這個地名">？${p.label}</span>`);return}
   if(!p.codes.length){chips.push(`<span class="bad" title="寰宇一家沒有飛這裡">${p.label}：沒有寰宇一家航點</span>`);return}
-  if(p.kind==="country"&&p.cc===AP[O].cc){chips.push(`<span class="drop" title="出發地本身就在這裡">${p.label}（出發地）</span>`);return}
+  if(p.kind==="country"&&p.cc===AP[O].cc||p.codes.every(c=>cityOf(c)===cityOf(O))){chips.push(`<span class="drop" title="出發地本身就在這裡">${p.label}（出發地）</span>`);return}
   const key=p.kind+":"+(p.kind==="country"?p.cc:p.codes.join(","));if(seen.has(key))return;seen.add(key);
   if(places.length>=MAX_PLACES){chips.push(`<span class="drop" title="一次最多 ${MAX_PLACES} 個">${p.label}（太多了，先略過）</span>`);return}
   places.push(p);chips.push(`<span class="${p.guess?"guess":"ok"}" title="${p.guess?"猜你是指這裡":""}">${p.guess?`「${p.guess}」→ `:""}${p.label}</span>`)});
